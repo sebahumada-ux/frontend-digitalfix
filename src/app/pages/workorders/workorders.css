@@ -174,3 +174,40 @@
   border-radius: 6px;
   font: inherit;
 }
+
+
+.workorders-page { color: var(--df-text); max-width: 1500px; margin: 0 auto; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.page-heading h2 { margin: 4px 0; font-size: 28px; letter-spacing: -.6px; }
+.page-heading p { color: var(--df-muted); margin: 4px 0; }
+.kicker { font-size: 11px; font-weight: 700; letter-spacing: .07em; color: var(--df-muted); }
+.create-card, .workorder-card, .order-table-wrap { background: var(--df-panel); border: 1px solid var(--df-border); border-radius: 12px; }
+.create-card, .workorder-card { padding: 20px; }
+.create-button, .status-button { background: var(--df-accent); color: var(--df-on-accent); border-radius: 8px; padding: 10px 14px; }
+.secondary-button, .client-search button { background: var(--df-panel); color: var(--df-text); border: 1px solid var(--df-border); border-radius: 7px; padding: 8px 12px; }
+.secondary-button:hover { background: var(--df-soft); }
+.order-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.order-toolbar label { display: grid; gap: 5px; color: var(--df-muted); font-size: 12px; }
+.order-toolbar label:first-child { flex: 1; min-width: 160px; }
+.order-toolbar input, .order-toolbar select, .form-group input, .form-group textarea, .form-group select, .status-control select, .status-control textarea { background: var(--df-panel); color: var(--df-text); border: 1px solid var(--df-border); border-radius: 7px; padding: 10px; width: 100%; }
+.order-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start; }
+.order-layout.has-detail { grid-template-columns: minmax(0,1fr) minmax(280px, 36%); }
+.order-table-wrap { overflow-x: auto; min-width: 0; }
+.order-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.order-table th { text-align: left; background: var(--df-soft); color: var(--df-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.order-table th, .order-table td { padding: 12px; border-bottom: 1px solid var(--df-border); text-align: left; vertical-align: middle; }
+.order-table tbody tr { cursor: pointer; }
+.order-table tbody tr:hover, .order-table tr.selected { background: var(--df-soft); }
+.order-table small { display: block; color: var(--df-muted); margin-top: 4px; }
+.estado { background: var(--df-soft); color: var(--df-text); border-radius: 6px; display: inline-block; padding: 5px 8px; font-size: 11px; white-space: normal; }
+.estado[data-state="CERRADA"] { color: var(--df-success); } .estado[data-state="CANCELADA"] { color: var(--df-danger); }
+.estado[data-state="EN_EJECUCION"] { color: var(--df-warning); }
+.table-footer { padding: 0 12px; font-size: 12px; color: var(--df-muted); }
+.detail-panel { min-width: 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.detail-grid dt { color: var(--df-muted); font-size: 11px; margin-bottom: 4px; }
+.detail-grid dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.observation { padding: 12px; background: var(--df-soft); border-radius: 7px; overflow-wrap: anywhere; }
+.status-control { border-top: 1px solid var(--df-border); }
+.success { color: var(--df-success); } .error { color: var(--df-danger); } .loading,.final-state { color: var(--df-muted); }
+@media(max-width:1100px) { .order-layout.has-detail { grid-template-columns: minmax(0,1fr); } }

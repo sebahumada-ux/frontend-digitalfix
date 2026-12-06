@@ -476,3 +476,25 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+:host { color: var(--df-text); }
+.header-copy h2, .metric-number, .panel-heading h3, .donut-center strong, .state-label strong,
+.event-title strong, .order-summary strong, .category-row strong, .empty-state strong { color: var(--df-text); }
+.header-copy p, .eyebrow, .section-kicker, .metric-top, .metric-index, .metric-card small, .panel-meta,
+.donut-center span, .donut-center small, .state-label, .event-title time, .event-content p,
+.panel-footnote, .empty-state p, .order-summary span, .order-side time, .kafka-panel h4,
+.category-row span, .empty-inline, .catalog-meta, .stream-indicator { color: var(--df-muted); }
+.metric-card, .panel, .donut-center, .notice, .action-button { background: var(--df-panel); color: var(--df-text); border-color: var(--df-border); box-shadow: none; }
+.metric-card-accent { background: var(--df-panel); border-color: var(--df-border); }
+.metric-card-accent .metric-number, .catalog-meta strong, .stream-indicator.connected, .panel-link { color: var(--df-success); }
+.event-content, .empty-state, .order-icon, .order-state, .state-progress, .kafka-total, .connection-pill { background: var(--df-soft); border-color: var(--df-border); color: var(--df-text); }
+.event-new .event-content, .event-tag, .connection-pill.connected, .presentation-hint { background: var(--df-soft); border-color: var(--df-border); color: var(--df-success); }
+.notice-error { background: var(--df-soft); color: var(--df-danger); border-color: var(--df-border); }
+.connection-pill.reconnecting,.inline-warning { color: var(--df-warning); background: var(--df-soft); border-color: var(--df-border); }
+.action-button:hover { background: var(--df-soft); border-color: var(--df-border); }
+.presentation-button, .presentation-button:hover { background: var(--df-accent); color: var(--df-on-accent); border-color: var(--df-accent); }
+.live-banner { background: #21252d; }
+.order-row, .category-row, .panel-footnote { border-color: var(--df-border); }
+.kafka-total span, .kafka-total strong { color: var(--df-success); }
+.event-rail::before { background: var(--df-border); }

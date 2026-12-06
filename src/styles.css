@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+
+
+:root {
+  color-scheme: light;
+  --df-bg: #f5f6f8; --df-panel: #fff; --df-soft: #eef0f3;
+  --df-text: #191b20; --df-muted: #5d6470; --df-border: #dce0e6;
+  --df-accent: #202329; --df-on-accent: #fff; --df-success: #146c49;
+  --df-danger: #a32e36; --df-warning: #8b591b;
+  --df-focus: #3978d7;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --df-bg: #111318; --df-panel: #1b1e25; --df-soft: #282d36;
+  --df-text: #f0f2f5; --df-muted: #aeb7c5; --df-border: #363d49;
+  --df-accent: #eceef2; --df-on-accent: #191b20; --df-success: #70d5a8;
+  --df-danger: #ff929a; --df-warning: #f1c37c; --df-focus: #8cb8ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--df-bg); color: var(--df-text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--df-focus); outline-offset: 2px; }

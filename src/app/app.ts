@@ -14,6 +14,21 @@ const API_SCOPE =
 export class App implements OnInit {
 
   protected readonly title = signal('frontend-digitalfix');
+  protected readonly temaOscuro = signal(false);
+
+  protected alternarTema(): void {
+    const oscuro = !this.temaOscuro();
+    this.temaOscuro.set(oscuro);
+    document.documentElement.dataset['theme'] = oscuro ? 'dark' : 'light';
+    try { localStorage.setItem('digitalfix-theme', oscuro ? 'dark' : 'light'); } catch {}
+  }
+
+  private cargarTema(): void {
+    let oscuro = false;
+    try { oscuro = localStorage.getItem('digitalfix-theme') === 'dark'; } catch {}
+    this.temaOscuro.set(oscuro);
+    document.documentElement.dataset['theme'] = oscuro ? 'dark' : 'light';
+  }
   protected readonly isLoggedIn = signal(false);
   protected readonly username = signal('');
   protected readonly roles = signal<string[]>([]);
@@ -21,6 +36,7 @@ export class App implements OnInit {
   constructor(private authService: MsalService) {}
 
   ngOnInit(): void {
+    this.cargarTema();
     this.authService.handleRedirectObservable({
       navigateToLoginRequestUrl: false
     }).subscribe({

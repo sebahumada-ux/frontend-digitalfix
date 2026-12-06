@@ -304,3 +304,19 @@
   }
 
 }
+
+
+:host { color: var(--df-text); }
+.app-container, .main-content, .login-page { background: var(--df-bg); }
+.login-card, .sidebar, .topbar { background: var(--df-panel); color: var(--df-text); box-shadow: none; border: 1px solid var(--df-border); }
+.topbar { border-width: 0 0 1px; }
+.sidebar { border-width: 0 1px 0 0; }
+.brand-logo, .brand-icon, .primary-button, .primary-button:hover { background: var(--df-accent); color: var(--df-on-accent); }
+.login-card h1, .sidebar-footer strong { color: var(--df-text); }
+.subtitle, .topbar-brand span, .user-info span, .sidebar-title, .sidebar-footer, .nav-icon { color: var(--df-muted); }
+.nav-button { color: var(--df-text); }
+.nav-button:hover { background: var(--df-soft); color: var(--df-text); }
+.logout-button, .theme-toggle { background: var(--df-panel); color: var(--df-text); border: 1px solid var(--df-border); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.logout-button:hover, .theme-toggle:hover { background: var(--df-soft); }
+.login-theme { margin-bottom: 16px; }
+@media(max-width:800px) { .user-area { flex-wrap: wrap; justify-content: end; } .theme-toggle { padding: 6px 8px; } }

@@ -44,6 +44,23 @@ interface ActualizarEstadoRequest {
 export class Workorders implements OnInit {
 
   protected readonly ordenes = signal<WorkOrder[]>([]);
+  protected readonly detalleId = signal<number | null>(null);
+  protected readonly mostrarCreacion = signal(false);
+  protected filtroTexto = '';
+  protected filtroEstado = '';
+  protected readonly estadosVista = ['CREADA','ASIGNADA','EN_DESPLAZAMIENTO','EN_EJECUCION','CERRADA','CANCELADA'];
+
+  protected ordenesVisibles(): WorkOrder[] {
+    const q = this.filtroTexto.trim().toLowerCase();
+    return this.ordenes().filter(o => (!this.filtroEstado || o.estado === this.filtroEstado) &&
+      `${o.id} ${o.clienteId} ${o.descripcion} ${o.direccion}`.toLowerCase().includes(q));
+  }
+  protected alternarDetalle(id: number): void {
+    this.detalleId.set(this.detalleId() === id ? null : id);
+  }
+  protected etiquetaEstado(estado: string): string {
+    return estado.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase());
+  }
   protected readonly clientesEncontrados = signal<Cliente[]>([]);
   protected readonly cargandoClientes = signal(false);
   protected readonly creandoCliente = signal(false);
