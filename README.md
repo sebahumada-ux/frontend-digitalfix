@@ -297,3 +297,7 @@ Actualmente se encuentran implementados y validados:
 * Comunicación con AWS API Gateway.
 * Consumo del BFF protegido mediante JWT.
 * Compilación exitosa del frontend.
+
+## Cierre EFT — 6 de diciembre de 2026
+
+La versión EFT incorpora tabla de órdenes con búsqueda, filtro de estado, panel de detalle y actualización, catálogo técnico y tema claro/oscuro. El dashboard muestra métricas y eventos mediante SSE a través de Nginx. Se verificaron las tres vistas y ambos temas en AWS, con usuario admin autenticado mediante Microsoft Entra ID, carga de 30 órdenes y eventos de Analytics. La API Gateway vigente para este laboratorio es https://fonuyuq4m3.execute-api.us-east-1.amazonaws.com. Si cambia el laboratorio, actualizar la URL en los cuatro archivos de configuración/consumo, reconstruir el frontend y registrar el origen HTTPS en la aplicación SPA de Entra ID. No publicar tokens ni credenciales.

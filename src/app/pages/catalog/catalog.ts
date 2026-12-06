@@ -23,7 +23,7 @@ export class Catalog implements OnInit {
   protected readonly error = signal('');
 
   private readonly apiUrl =
-    'https://sgvpknus8k.execute-api.us-east-1.amazonaws.com/api/bff/catalog/services';
+    'https://fonuyuq4m3.execute-api.us-east-1.amazonaws.com/api/bff/catalog/services';
 
   constructor(private http: HttpClient) {}
 
