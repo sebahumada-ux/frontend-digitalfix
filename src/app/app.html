@@ -5,6 +5,10 @@
     <main class="login-page">
 
       <section class="login-card">
+        <button type="button" class="theme-toggle login-theme" (click)="alternarTema()"
+                [attr.aria-pressed]="temaOscuro()" aria-label="Cambiar tema">
+          {{ temaOscuro() ? '☀ Modo claro' : '☾ Modo oscuro' }}
+        </button>
 
         <div class="brand-icon">
           DF
@@ -45,6 +49,10 @@
       </div>
 
       <div class="user-area">
+        <button type="button" class="theme-toggle" (click)="alternarTema()"
+                [attr.aria-pressed]="temaOscuro()" aria-label="Cambiar tema">
+          {{ temaOscuro() ? '☀ Claro' : '☾ Oscuro' }}
+        </button>
 
         <div class="user-info">
           <strong>{{ username() }}</strong>

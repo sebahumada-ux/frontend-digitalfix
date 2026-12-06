@@ -1,9 +1,10 @@
 <section class="workorders-page">
-
-  <h2>
-    Órdenes de trabajo
-  </h2>
-
+  <header class="page-heading">
+    <div><p class="kicker">GESTIÓN / ÓRDENES</p><h2>Órdenes de trabajo</h2><p>Gestiona y consulta los servicios técnicos.</p></div>
+    <button type="button" class="create-button" (click)="mostrarCreacion.set(!mostrarCreacion())"
+            [attr.aria-expanded]="mostrarCreacion()">{{ mostrarCreacion() ? 'Cerrar formulario' : '+ Nueva orden' }}</button>
+  </header>
+  @if (mostrarCreacion()) {
   <section class="create-card">
 
     <h3>
@@ -144,125 +145,46 @@
 
   </section>
 
-  @if (mensaje()) {
 
-    <p class="success">
-      {{ mensaje() }}
-    </p>
   }
-
-  @if (error()) {
-
-    <p class="error">
-      {{ error() }}
-    </p>
-  }
-
-  @if (cargando()) {
-
-    <p class="loading">
-      Cargando órdenes...
-    </p>
-  }
-
+  @if (mensaje()) { <p class="success" role="status">{{ mensaje() }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="loading">Cargando órdenes...</p> }
   @if (!cargando()) {
-
-    <section class="orders-list">
-
-      @if (
-        ordenes().length === 0
-      ) {
-
-        <p>
-          No hay órdenes de trabajo registradas.
-        </p>
-      }
-
-      @for (
-        orden of ordenes();
-        track orden.id
-      ) {
-
-        <article class="workorder-card">
-
-          <div class="header">
-
-            <h3>
-              Orden #{{ orden.id }}
-            </h3>
-
-            <span class="estado">
-              {{ orden.estado }}
-            </span>
-
-          </div>
-
-          <p>
-            <strong>
-              Cliente:
-            </strong>
-
-            {{ orden.clienteId }}
-          </p>
-
-          <p>
-            <strong>
-              Descripción:
-            </strong>
-
-            {{ orden.descripcion }}
-          </p>
-
-          <p>
-            <strong>
-              Dirección:
-            </strong>
-
-            {{ orden.direccion }}
-          </p>
-
-          <p>
-            <strong>
-              Técnico:
-            </strong>
-
-            {{
-              orden.tecnicoId ??
-              'Sin asignar'
-            }}
-          </p>
-
-          <p>
-            <strong>
-              Fecha de creación:
-            </strong>
-
-            {{
-              formatearFecha(
-                orden.fechaCreacion
-              )
-            }}
-          </p>
-
-          <p>
-            <strong>
-              Última actualización:
-            </strong>
-
-            {{
-              formatearFecha(
-                orden.fechaActualizacion
-              )
-            }}
-          </p>
-
-          @if (orden.observacionTecnica) {
-            <p>
-              <strong>Última observación técnica:</strong>
-              {{ orden.observacionTecnica }}
-            </p>
-          }
-
+    <div class="order-toolbar">
+      <label>Buscar orden<input type="search" [(ngModel)]="filtroTexto" placeholder="ID, cliente o descripción" /></label>
+      <label>Estado<select [(ngModel)]="filtroEstado"><option value="">Todos los estados</option>
+        @for (estado of estadosVista; track estado) { <option [value]="estado">{{ etiquetaEstado(estado) }}</option> }
+      </select></label>
+      <button type="button" class="secondary-button" (click)="cargarOrdenes()">Actualizar</button>
+    </div>
+    <div class="order-layout" [class.has-detail]="detalleId() !== null">
+      <div class="order-table-wrap">
+        <table class="order-table">
+          <thead><tr><th>ID</th><th>Descripción</th><th>Cliente</th><th>Estado</th><th>Acción</th></tr></thead>
+          <tbody>
+            @for (orden of ordenesVisibles(); track orden.id) {
+              <tr [class.selected]="detalleId() === orden.id" (click)="alternarDetalle(orden.id)">
+                <td>#{{ orden.id }}</td><td>{{ orden.descripcion }}<small>{{ formatearFecha(orden.fechaCreacion) }}</small></td>
+                <td>{{ orden.clienteId }}</td><td><span class="estado" [attr.data-state]="orden.estado">{{ etiquetaEstado(orden.estado) }}</span></td>
+                <td><button type="button" class="secondary-button" (click)="$event.stopPropagation(); alternarDetalle(orden.id)" [attr.aria-expanded]="detalleId() === orden.id">{{ detalleId() === orden.id ? 'Cerrar' : 'Ver' }}</button></td>
+              </tr>
+            } @empty { <tr><td colspan="5">No hay órdenes que coincidan.</td></tr> }
+          </tbody>
+        </table>
+        <p class="table-footer">{{ ordenesVisibles().length }} de {{ ordenes().length }} órdenes</p>
+      </div>
+      @for (orden of ordenesVisibles(); track orden.id) {
+        @if (detalleId() === orden.id) {
+          <aside class="workorder-card detail-panel">
+            <div class="header"><div><p class="kicker">DETALLE DE ORDEN</p><h3>Orden #{{ orden.id }}</h3></div><button type="button" class="secondary-button" (click)="alternarDetalle(orden.id)">Cerrar</button></div>
+            <p>{{ orden.descripcion }}</p>
+            <dl class="detail-grid">
+              <div><dt>Cliente ID</dt><dd>{{ orden.clienteId }}</dd></div><div><dt>Técnico ID</dt><dd>{{ orden.tecnicoId ?? 'Sin asignar' }}</dd></div>
+              <div><dt>Dirección</dt><dd>{{ orden.direccion }}</dd></div><div><dt>Estado</dt><dd>{{ etiquetaEstado(orden.estado) }}</dd></div>
+              <div><dt>Fecha de creación</dt><dd>{{ formatearFecha(orden.fechaCreacion) }}</dd></div><div><dt>Última actualización</dt><dd>{{ formatearFecha(orden.fechaActualizacion) }}</dd></div>
+            </dl>
+            @if (orden.observacionTecnica) { <div class="observation"><strong>Última observación técnica</strong><p>{{ orden.observacionTecnica }}</p></div> }
           @if (
             puedeCambiarEstado() &&
             estadosPermitidos(orden).length > 0
@@ -362,10 +284,10 @@
             </p>
           }
 
-        </article>
+
+          </aside>
+        }
       }
-
-    </section>
+    </div>
   }
-
 </section>

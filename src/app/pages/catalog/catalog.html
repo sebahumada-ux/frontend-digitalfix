@@ -1,40 +1,16 @@
 <section class="catalog-page">
-  <h2>Catálogo técnico</h2>
-
-  @if (cargando()) {
-    <p>Cargando catálogo...</p>
-  }
-
-  @if (error()) {
-    <p>{{ error() }}</p>
-  }
-
+  <p class="kicker">GESTIÓN / CATÁLOGO</p><h2>Catálogo técnico</h2><p>Servicios, tarifas y disponibilidad.</p>
+  @if (cargando()) { <p>Cargando catálogo...</p> }
+  @if (error()) { <p role="alert">{{ error() }}</p> }
   @if (!cargando() && !error()) {
-    @if (servicios().length === 0) {
-      <p>No hay servicios registrados.</p>
-    }
-
-    @for (servicio of servicios(); track servicio.id) {
-      <article class="service-card">
-        <h3>{{ servicio.nombre }}</h3>
-
-        <p>{{ servicio.descripcion }}</p>
-
-        <p>
-          <strong>Tarifa:</strong>
-          ${{ servicio.tarifa }}
-        </p>
-
-        <p>
-          <strong>Stock:</strong>
-          {{ servicio.stock }}
-        </p>
-
-        <p>
-          <strong>Estado:</strong>
-          {{ servicio.activo ? 'Activo' : 'Inactivo' }}
-        </p>
-      </article>
-    }
+    <div class="catalog-table-wrap"><table class="catalog-table">
+      <thead><tr><th>ID</th><th>Servicio</th><th>Tarifa</th><th>Stock</th><th>Estado</th></tr></thead>
+      <tbody>
+        @for (servicio of servicios(); track servicio.id) {
+          <tr><td>{{ servicio.id }}</td><td><details><summary>{{ servicio.nombre }}</summary><p>{{ servicio.descripcion }}</p></details></td>
+            <td>${{ servicio.tarifa }}</td><td>{{ servicio.stock }}</td><td>{{ servicio.activo ? 'Activo' : 'Inactivo' }}</td></tr>
+        } @empty { <tr><td colspan="5">No hay servicios registrados.</td></tr> }
+      </tbody>
+    </table></div>
   }
 </section>

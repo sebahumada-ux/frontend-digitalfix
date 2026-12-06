@@ -1,0 +1,11 @@
+
+
+
+.catalog-page { color: var(--df-text); } .catalog-page > p { color: var(--df-muted); }
+.catalog-page h2 { font-size: 28px; margin: 4px 0; }
+.kicker { font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+.catalog-table-wrap { background: var(--df-panel); border: 1px solid var(--df-border); border-radius: 12px; overflow-x: auto; }
+.catalog-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.catalog-table th, .catalog-table td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--df-border); padding: 13px; }
+.catalog-table th { color: var(--df-muted); background: var(--df-soft); font-size: 11px; text-transform: uppercase; }
+.catalog-table summary { cursor: pointer; font-weight: 600; } .catalog-table details p { color: var(--df-muted); }
